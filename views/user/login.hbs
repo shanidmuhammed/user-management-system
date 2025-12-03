@@ -1,0 +1,90 @@
+<link rel="stylesheet" href="/css/userLogin.css">
+<body class="bg-light min-vh-100 d-flex justify-content-center align-items-center">
+<div class="container-fluid ">
+    <div class="container ">
+        <div class="row">
+            <div class="col d-flex justify-content-center align-items-center">
+                <div class="card ">
+                    <div class="card-body" style="width: 25rem; ">
+                        <form class="form-container" action="/user/login" method="post" onsubmit="return validateForm()">
+                            <div class="form-group mt-2">
+                                <h4 class="text-center text-dark fw-bold">Log In</h4>
+                                <p><h6 class="text-danger text-center" id = 'message' ></h6></p>
+                                <label for="username" class="">User Name:</label>
+                                <input type="text" id="username" name="username" onkeyup="validateName()" class="form-control mt-2 mb-2" placeholder="Enter User Name">
+                                <span class="text-danger " id="name-error"></span>
+                            </div>
+                            <div class="form-group input-container">
+                                <label for="password">Password:</label>
+                                <input type="password" id="password" name="password" onkeyup="validatePassword()" class="form-control mt-2 mb-2" placeholder="Enter Password">
+                                <span class="text-danger mb-3" id="password-error"></span>
+                            </div>
+                            <button class="btn btn-primary btn-block w-100">Log In</button>
+                            <div class="d-flex align-items-center justify-content-center">
+                                <p class="mt-1 mb-0 ">Don't have an account?</p>
+                                 <a class="text-primary  ms-2 " href="/user/signUp">Sign Up</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script>
+    var nameError = document.getElementById('name-error');
+    var passwordError = document.getElementById('password-error');
+
+    function validateName(){
+        let name = document.getElementById('username').value;
+        if(name.length === 0){
+            nameError.innerHTML = '*name required';
+            return false;
+        }else{
+            nameError.innerHTML = '';
+            return true;
+        }
+    }
+
+    function validatePassword(){
+        let password = document.getElementById('password').value;
+        if(password.length === 0){
+            passwordError.innerHTML = '*password required';
+            return false;
+        } else if(password.length < 8){
+            passwordError.innerHTML = '*password must be 8 characters';
+            return false;
+        }
+        else{
+            passwordError.innerHTML = '';
+            return true;
+        }
+    }
+
+    function validateForm(){
+        let isNameValid = validateName();
+        let isPasswordValid = validatePassword();
+        if(!isNameValid || !isPasswordValid){
+            return false;
+        }else{
+            return true;
+        }
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+        let message = "{{message}}";
+        let successMsg = 'User created Successfully';
+    
+        if (message === successMsg) {
+            alert(successMsg);
+        }else{
+            document.getElementById('message').innerHTML = message; 
+        }
+    });
+
+
+    </script>
+</body>

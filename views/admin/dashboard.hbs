@@ -1,0 +1,217 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold " href="#">Admin Dashboard</a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item me-3">
+            <a class="nav-link active me-3 fw-bold" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active me-3 fw-bold" href="#">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active me-3 fw-bold" href="#">Services</a>
+          </li>
+        </ul>
+        <a href="/admin/logout"><button class="btn btn-danger fw-bold">Logout</button></a>
+      </div>
+    </div>
+  </nav>
+
+<div class="container-fluid mt-5 ">
+        <div class="card w-50  mx-auto">
+          <div class="card-body p-4 mb-5">
+          <input type="hidden" id="message" value="{{{message}}}"></td>
+          <div class="container mb-3 d-flex justify-content-between">
+            <div>
+            <h5 class="card-title fw-semibold mb-4 ">Employees Data</h5>
+            </div>
+            <div>
+              <form class="form-inline d-flex" action="/admin/search" method="POST">
+                    <input class="form-control w-100 me-1" type="search" name="searchData" placeholder="Search" aria-label="Search" required>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                  </form>
+            </div>
+            <div class="">
+             <button type="button" class="btn btn-success" onclick="openAddUserModal()">New</button>
+            </div>            
+          </div>
+
+
+              <table class="table text-nowrap mb-0 align-middle">
+                <thead class="text-dark fs-4">
+                  <tr> 
+                    <th class="border-bottom-0">
+                      <h6 class="fw-semibold mb-0">SL NO</h6>
+                    </th>
+                    <th class="border-bottom-0">
+                      <h6 class="fw-semibold mb-0">USER NAME</h6>
+                    </th>
+                    <th class="border-bottom-0">
+                      <h6 class="fw-semibold mb-0">EMAIL</h6>
+                    </th>
+                   
+                    <th class="border-bottom-0" style="text-align: center;">
+                      <h6 class="fw-semibold mb-0">ACTION</h6>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+             
+                    {{#each users}}
+                  <tr>
+                    <td class="border-bottom-0"   >
+                        <h6 class="fw-semibold mb-1">{{@index}}</h6>
+                                                  
+                    </td>
+                    <td class="border-bottom-0">
+                      <p class="mb-0 fw-normal"><h6>{{this.username}}</h6></p>
+                    </td>
+                    
+                    </td>
+                    <td class="border-bottom-0">
+                      <p class="mb-0 fw-normal"><h6>{{this.email}}</h6></p>
+                    </td>
+
+                    <td class="border-bottom-0" width="100px">
+                        <button class="btn btn-primary" onclick="openEditUserModal('{{this.id}}','{{this.username}}','{{this.email}}')">EDIT</button>
+                    
+                      &nbsp;&nbsp;
+                        <button class="btn btn-danger" onclick="deleteUser('{{this.id}}', '{{this.username}}')">DELETE</button>                                          
+                  </td>
+                  </tr> 
+                    {{/each}}
+
+                    {{!-- Add modal --}}
+                <div class="modal" id="addUserModal" tabindex="-1" role="dialog">
+                  <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                    <h5 class="modal-title">Add User</h5>
+                    </div>
+                    <div class="modal-body">
+                    <form class="form-container" id="addUserForm" action="/admin/addUser" method="POST">
+                    <div class="form-group">
+                    <label for="addUsername" class="fw-medium">Username:</label>
+                    <input type="text" id="addUsername" name="username" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                    <label for="addEmail" class="fw-medium">Email:</label>
+                    <input type="email" id="addEmail" name="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="addPassword" class="fw-medium">Password:</label>
+                    <input type="password" name="password" id="addPassword" pattern="[A-Za-z\d@$!%*?&]{8,}" title="password must be 8 characters"  class="form-control" required>
+                    </div>
+                    </div>
+                    <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Add User</button>
+                    <button type="submit" onclick="closeAddUserModal()" class="btn btn-secondary">Close</button>
+                    </form>
+                    </div>
+                  </div>
+                </div>
+                </div>
+
+
+                {{!-- Edit modal --}}
+                <div class="modal" id="editUserModal" tabindex="-1" role="dialog">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                    <h5 class="modal-title">Edit User</h5>
+                      </div>
+                      <div class="modal-body">
+                    <form id="editUserForm" class="form-container" method="POST" action="/admin/edit-user">
+
+                    <input type="hidden" name="id" id="editUserId">
+                    <div class="form-group">
+                      <label for="editUsername" class="fw-medium">Username:</label>
+                      <input type="text" name="username" id="editUsername" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                     <label for="editEmail" class="fw-medium">Email:</label>
+                      <input type="email" name="email" id="editEmail" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="editPassword" class="fw-medium">New Password:</label>
+                      <input type="password" name="password" id="editPassword" pattern="[A-Za-z\d@$!%*?&]{8,}" title="password must be 8 characters" class="form-control" >
+                    </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button class="btn btn-primary" type="submit">Save Changes</button>
+                      <button type="button" onclick="closeEditUserModal()" class="btn btn-secondary">Close</button>
+                      </form>
+                    </div>
+                    </div>
+                  </div>
+                </div>
+
+
+
+
+
+                 <script>
+                  
+                  //Open and close Add User Modal
+                  function openAddUserModal(){
+                    document.getElementById('addUserModal').style.display = 'block';
+                  }
+
+                  function closeAddUserModal(){
+                    document.getElementById('addUserModal').style.display = 'none';
+                  }
+
+                  function openEditUserModal(id, username, email){
+                    document.getElementById('editUserModal').style.display = 'block';
+                    document.getElementById('editUserId').value = id;
+                    document.getElementById('editUsername').value = username;
+                    document.getElementById('editEmail').value = email;
+                  }
+
+                 function closeEditUserModal(){
+                    document.getElementById('editUserModal').style.display = 'none';
+                  } 
+                  //message
+                  let message = document.getElementById('message').value;
+                  if(message){
+                     alert(message);
+                     message = null;
+                  }
+                  //delete
+
+                  async function deleteUser(id, username){
+                    if(confirm(`Are you want to delete ${username}`)){
+                      await fetch (`/admin/deleteUser/${id}`, {
+                        method: 'DELETE',
+                      })
+                      .then(response => {
+                        return response.text()
+                      })
+                      .then(message => {
+                        alert(message);
+                        location.reload();
+                      })
+                      .catch(error => {
+                        alert(error)
+                      })
+                    }
+                  }
+      
+                  </script>
+                                      
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+  </div>
+</div>
+</div>

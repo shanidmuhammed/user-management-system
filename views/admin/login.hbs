@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="/css/adminLogin.css">
+<body class="bg-dark min-vh-100 d-flex justify-content-center align-items-center">
+<div class="container-fluid ">
+    <div class="container ">
+        <div class="row">
+            <div class="col d-flex justify-content-center align-items-center">
+                <div class="card ">
+                    <div class="card-body" style="width: 25rem; ">
+                        <form class="form-container" action="/admin/login" method="POST" onsubmit="return validateForm()">
+                            <div class="form-group mt-2">
+                                <h4 class="text-center text-dark fw-bold">Admin Log In</h4>
+                                <input type="hidden" id="message" value="{{{message}}}">
+                                <label for="adminName" class="mt-2">Admin Name:</label>
+                                <input type="text" id="adminName" name="adminName" onkeyup="validateName()" class="form-control mt-2 mb-2" placeholder="Enter Name">
+                                <span class="text-danger " id="name-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password:</label>
+                                <input type="password" id="password" name="password" onkeyup="validatePassword()" class="form-control mt-2 mb-2" placeholder="Enter Password">
+                                <span class="text-danger mb-3" id="password-error"></span>
+                            </div>
+                            <button class="btn btn-primary btn-block w-100">Log In</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let nameError = document.getElementById('name-error');
+    let passwordError = document.getElementById('password-error');
+
+    function validateName(){
+        let name = document.getElementById('adminName').value;
+        if(name.length === 0){
+            nameError.innerHTML = '*name required';
+            return false;
+        }else{
+            nameError.innerHTML = '';
+            return true;
+        }
+    }
+
+    function validatePassword(){
+        let password = document.getElementById('password').value;
+        if(password == ''){
+            passwordError.innerHTML = '*password required';
+            return false;
+        }else{
+            passwordError.innerHTML = '';
+            return true;
+        }
+    }
+
+    function validateForm(){
+        let isNameValid = validateName();
+        let isPasswordValid = validatePassword();
+        if(!isNameValid || !isPasswordValid){
+            return false;
+        }
+        return true;
+    }
+
+    let message = document.getElementById('message').value;
+    if(message){
+        alert(message);
+    }
+</script>
+</body>

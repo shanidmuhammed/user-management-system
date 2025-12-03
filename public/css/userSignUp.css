@@ -1,0 +1,9 @@
+.card {
+    height: 400px; /* Custom height for the card */
+  }
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures the form is spaced inside */
+    height: 100%; /* Form takes up the entire card height */
+}
